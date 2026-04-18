@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Vocab Learn — Bengali</title>
+  <link rel="stylesheet" href="popup.css" />
+  <link rel="stylesheet" href="card.css" />
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-logo">
+        <span class="logo-icon">📚</span>
+        <div>
+          <span class="app-title">AI Vocab Learn</span>
+          <span class="app-subtitle">Bengali English Learner</span>
+        </div>
+      </div>
+      <div class="header-badge">AI</div>
+    </header>
+
+    <!-- Search Area -->
+    <div class="search-section">
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input
+          id="wordInput"
+          type="text"
+          placeholder="Type an English word..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button id="clearBtn" class="clear-btn" title="Clear">✕</button>
+      </div>
+      <button id="learnBtn" class="learn-btn">
+        <span class="btn-text">Learn Word</span>
+        <span class="btn-icon">→</span>
+      </button>
+    </div>
+
+    <!-- History Pills -->
+    <div id="historyBar" class="history-bar hidden">
+      <span class="history-label">Recent:</span>
+      <div id="historyPills" class="history-pills"></div>
+    </div>
+
+    <!-- State: Idle -->
+    <div id="stateIdle" class="state-idle">
+      <div class="idle-graphic">
+        <div class="idle-circles">
+          <div class="idle-circle c1"></div>
+          <div class="idle-circle c2"></div>
+          <div class="idle-circle c3"></div>
+        </div>
+        <span class="idle-emoji">✨</span>
+      </div>
+      <p class="idle-heading">Start Learning</p>
+      <p class="idle-sub">Enter any English word above to get a full vocabulary card with Bengali explanations, examples, and a memory tip.</p>
+      <div class="idle-features">
+        <div class="feat"><span>🗣️</span><span>Pronunciation</span></div>
+        <div class="feat"><span>📖</span><span>Etymology</span></div>
+        <div class="feat"><span>📝</span><span>Examples</span></div>
+        <div class="feat"><span>🧠</span><span>Memory Tip</span></div>
+      </div>
+    </div>
+
+    <!-- State: Loading -->
+    <div id="stateLoading" class="state-loading hidden">
+      <div class="loader-ring">
+        <svg viewBox="0 0 50 50" class="spinner">
+          <circle cx="25" cy="25" r="20" fill="none" stroke="#14b8a0" stroke-width="4" stroke-dasharray="100 28" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <p class="loading-text">Generating vocabulary card<span class="dot-anim">...</span></p>
+      <p class="loading-sub">Powered by <span>Llama 3.3 70B</span></p>
+    </div>
+
+    <!-- State: Error -->
+    <div id="stateError" class="state-error hidden">
+      <span class="error-icon">⚠️</span>
+      <p id="errorMsg" class="error-msg">Something went wrong.</p>
+      <button id="retryBtn" class="retry-btn">Try Again</button>
+    </div>
+
+    <!-- State: Result -->
+    <div id="stateResult" class="state-result hidden">
+      <div id="cardContainer" class="card-container"></div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

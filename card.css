@@ -1,0 +1,83 @@
+/* ============================================================
+   VOCABULARY CARD STYLES — Injected HTML from AI response
+   ============================================================ */
+
+#cardContainer * {
+  font-family: 'Inter', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif !important;
+  box-sizing: border-box;
+}
+
+/* Force dark background for the entire injected card */
+#cardContainer > div,
+#cardContainer > article,
+#cardContainer > section {
+  max-width: 100%;
+  overflow-x: hidden;
+  background: transparent !important;
+  color: #f0f4ff !important;
+}
+
+/* Force all text elements inside the card to use light colors */
+#cardContainer p,
+#cardContainer span,
+#cardContainer li,
+#cardContainer div {
+  color: inherit;
+}
+
+/* Override any white backgrounds the AI might inject */
+#cardContainer [style*="background: white"],
+#cardContainer [style*="background:#fff"],
+#cardContainer [style*="background: #fff"],
+#cardContainer [style*="background-color: white"],
+#cardContainer [style*="background-color:#fff"],
+#cardContainer [style*="background-color: #fff"] {
+  background: #1e2334 !important;
+}
+
+#cardContainer [style*="background: #f"],
+#cardContainer [style*="background-color: #f"] {
+  background: #1e2334 !important;
+  color: #f0f4ff !important;
+}
+
+/* Normalize any rogue styles */
+#cardContainer img { max-width: 100%; }
+
+/* Make section label / uppercase tags look good */
+#cardContainer [style*="text-transform: uppercase"],
+#cardContainer [style*="text-transform:uppercase"] {
+  color: #505870 !important;
+  letter-spacing: 0.5px;
+}
+
+/* Green highlights (word occurrences) — keep them teal */
+#cardContainer [style*="color: #1D9E75"],
+#cardContainer [style*="color:#1D9E75"],
+#cardContainer [style*="color: green"],
+#cardContainer [style*="color:green"] {
+  color: #14b8a0 !important;
+}
+
+/* Speak / pronunciation buttons */
+#cardContainer button {
+  font-family: 'Inter', sans-serif !important;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+#cardContainer button:hover {
+  opacity: 0.85;
+  transform: scale(0.98);
+}
+
+/* Left-border accent sections */
+#cardContainer [style*="border-left"] {
+  border-left-color: #14b8a0 !important;
+  background: rgba(20,184,160,0.06) !important;
+}
+
+/* Remove box shadows that assume white backgrounds */
+#cardContainer [style*="box-shadow"] {
+  box-shadow: 0 2px 12px rgba(0,0,0,0.3) !important;
+}
